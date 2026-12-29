@@ -179,4 +179,4 @@ for step in range(0, 256, 32):
         render_triangle(frame, z_buf, screen[v0], screen[v1], screen[v2], color_a, color_b, color_c, inv_d_a, inv_d_b, inv_d_c)
     frames.append(Image.fromarray(frame.copy()))
     
-frames[0].save("check.gif", save_all=True, append_images=frames[1:], duration=100, loop=0)
+frames[0].save("render.gif", save_all=True, append_images=frames[1:], duration=100, loop=0)

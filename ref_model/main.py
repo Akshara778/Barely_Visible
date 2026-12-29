@@ -14,21 +14,20 @@ NEAR = 10
 
 light_1 = Light(direction=(-1, -1, -2), intensity=1.0)
 
-mesh_1 = Mesh("meshes/african_head.obj", radius=200.0)
-texture_1 = Texture("textures/african_head_diffuse.tga", ambient=50)
+mesh_1 = Mesh("../meshes/african_head.obj", radius=200.0)
+texture_1 = Texture(None, ka=0.2)
 
-mesh_2 = Mesh("meshes/teapot_1000.obj", radius=200.0)
-texture_2 = Texture(None, ambient=50)
+mesh_2 = Mesh("../meshes/teapot_1000.obj", radius=200.0)
+texture_2 = Texture(None, ka=0.2)
 
 
 camera = Camera(size=SIZE, fov=FOV, near=NEAR)
 scene = Scene(camera)
 scene.add_model(Model(mesh_1, texture_1))
-scene.add_model(Model(mesh_2, texture_2, pos=[0, -15, -135], ori=(0, -1.57, 1.57/2), scale=0.5))
+scene.add_model(Model(mesh_2, texture_2, pos=[0, -15, -135], ori=(0, -np.pi/2, np.pi/4), scale=0.5))
 scene.add_light(light_1)
 
 renderer = Renderer(SIZE)
-
 
 
 pygame.init()

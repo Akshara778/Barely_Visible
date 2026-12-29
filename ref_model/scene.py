@@ -1,5 +1,3 @@
-import numpy as np
-from PIL import Image
 from camera import Camera
 
 class Scene:

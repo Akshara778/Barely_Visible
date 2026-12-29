@@ -1,5 +1,4 @@
 import numpy as np
-from PIL import Image
 
 class Camera:
     def __init__(self, size=512, fov=60, near=10):
@@ -22,14 +21,14 @@ class Camera:
     def zoom(self, d_dist):
         self.dist = max(self.dist + d_dist, 250.0)
     
-    def eye_dir(self):
+    def eye_pos(self):
         x = self.dist * np.cos(self.pitch) * np.sin(self.yaw)
         y = -self.dist * np.sin(self.pitch)
         z = -self.dist * np.cos(self.pitch) * np.cos(self.yaw)
         return np.array([x, y, z], dtype=np.float32)
 
-    def view_matrix(self, dtype=np.float32):
-        eye = self.eye_dir()
+    def view_matrix(self):
+        eye = self.eye_pos()
         f = self.target - eye
         f /= np.linalg.norm(f)
         r = np.cross(f, self.up)

@@ -37,7 +37,7 @@ class Renderer:
     def render_model(self, model: Model, scene: Scene):
         mesh = model.mesh
         screen, d_vals, valid = scene.camera.to_screen(model.world_vertices())
-        brightness = self.vertex_brightness(model.world_normals(), scene.lights, model.texture.ambient)
+        brightness = self.vertex_brightness(model.world_normals(), scene.lights, model.texture.ka * 255)
         for i, (v0, v1, v2) in enumerate(mesh.triangles):
             if not (valid[v0] and valid[v1] and valid[v2]):
                 continue
