@@ -7,7 +7,6 @@ module lighting #(
     input signed [A + B - 1 : 0] intensity,
     input signed [A + B - 1 : 0] ambient,
     output signed [A + B - 1 : 0] brightness
-
 );
 
     localparam W = A + B;

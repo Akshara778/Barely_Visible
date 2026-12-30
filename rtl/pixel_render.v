@@ -23,9 +23,8 @@ module pixel_render #(
     output [2 * $clog2(SIZE) - 1 : 0] raddr,
     output [2 * $clog2(SIZE) - 1 : 0] waddr,
     output [A + B - 1 : 0] zbuf_dout,
-    output zbuf_we,
     output [BRI_WIDTH - 1 : 0] framebuf_dout,
-    output framebuf_we
+    output we
 
 );
 
@@ -45,8 +44,7 @@ module pixel_render #(
     reg is_inside_reg;
 
     assign raddr = {y[B +: $clog2(SIZE)], x[B +: $clog2(SIZE)]};
-    assign zbuf_we = is_inside_reg && (inv_d_reg > zbuf_din);
-    assign framebuf_we = is_inside_reg && (inv_d_reg > zbuf_din);
+    assign we = is_inside_reg && (inv_d_reg > zbuf_din);
     assign waddr = raddr_reg;
     assign zbuf_dout = inv_d_reg;
     assign framebuf_dout = br_reg;

@@ -14,7 +14,7 @@ module project #(
 );
 
     localparam W = A + B;
-    localparam signed [W - 1 : 0] F_fp = $rtoi(F * (1 << B));
+    localparam signed [W - 1 : 0] F_fp = F * (1 << B);
     localparam signed [W - 1 : 0] NEAR_fp = $rtoi(NEAR * (1 << B));
     localparam CX = SIZE / 2, CY = SIZE / 2;
 
