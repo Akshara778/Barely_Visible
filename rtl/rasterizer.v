@@ -27,7 +27,7 @@ module rasterizer #(
     output reg signed [A + B - 1 : 0] area_pab,
     output reg signed [A + B - 1 : 0] area_pbc,
     output reg signed [A + B - 1 : 0] area_pca,
-    output inside,
+    output is_inside,
     output done
 );
 
@@ -36,7 +36,7 @@ module rasterizer #(
     reg signed [A + B - 1 : 0] row_ab, row_bc, row_ca;
 
     assign done = (state == 2);
-    assign inside = (state == 1) && (area_pab + bias_ab >= 0) && (area_pbc + bias_bc >= 0) && (area_pca + bias_ca >= 0);
+    assign is_inside = (state == 1) && (area_pab + bias_ab >= 0) && (area_pbc + bias_bc >= 0) && (area_pca + bias_ca >= 0);
     
     always @(posedge clk) begin
         if(rst) begin

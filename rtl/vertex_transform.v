@@ -42,7 +42,7 @@ module vertex_transform #(
             v_out <= 0;
         end
         else begin
-            v_out <= {(x_out >>> B)[W - 1 : 0], (y_out >>> B)[W - 1 : 0], (z_out >>> B)[W - 1 : 0]};
+            v_out <= {x_out[B +: W], y_out[B +: W], z_out[B +: W]};
         end
     end
 

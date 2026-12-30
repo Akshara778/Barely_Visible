@@ -22,8 +22,8 @@ module project #(
     wire signed [W - 1 : 0] d_safe = d > NEAR_fp ? d : NEAR_fp;
     wire signed [2 * W - 1 : 0] d_inv_full = (1 << (2 * B)) / d_safe;
 
-    wire signed [2 * W - 1 : 0] x_screen = ((x * F_fp) / d_safe + (1 << (B - 1))) >>> B + CX;
-    wire signed [2 * W - 1 : 0] y_screen = ((-y * F_fp) / d_safe + (1 << (B - 1))) >>> B + CY;
+    wire signed [2 * W - 1 : 0] x_screen = (((x * F_fp) / d_safe + (1 << (B - 1))) >>> B) + CX;
+    wire signed [2 * W - 1 : 0] y_screen = (((-y * F_fp) / d_safe + (1 << (B - 1))) >>> B) + CY;
 
     always @(posedge clk) begin
         if(rst) begin
@@ -34,7 +34,7 @@ module project #(
         else begin
             valid <= d > NEAR_fp;
             d_inv <= d_inv_full[W - 1 : 0];
-            p_screen <= {x_screen << B, y_screen << B};
+            p_screen <= {x_screen[A - 1 : 0], {B{1'b0}}, y_screen[A - 1 : 0], {B{1'b0}}};
         end
     end
 
