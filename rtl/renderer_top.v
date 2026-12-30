@@ -40,12 +40,12 @@ module renderer_top #(
     assign zbuf_din = clearing ? 0 : render_zbuf_dout;
     assign fbuf_din = clearing ? 0 : render_fbuf_dout;
     
-    assign br_a_full = brightness_a * d_inv_a;
-    assign br_b_full = brightness_b * d_inv_b;
-    assign br_c_full = brightness_c * d_inv_c;
-    assign br_a = br_a_full[B +: W];
-    assign br_b = br_b_full[B +: W];
-    assign br_c = br_c_full[B +: W];
+    assign br_a_full = (brightness_a * d_inv_a) >>> B;
+    assign br_b_full = (brightness_b * d_inv_b) >>> B;
+    assign br_c_full = (brightness_c * d_inv_c) >>> B;
+    assign br_a = br_a_full[W - 1 : 0];
+    assign br_b = br_b_full[W - 1 : 0];
+    assign br_c = br_c_full[W - 1 : 0];
 
     assign tri_valid = proj_a_valid && proj_b_valid && proj_c_valid && valid_triangle;
 
