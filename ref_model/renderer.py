@@ -1,7 +1,7 @@
 import numpy as np
-from texture import Texture
-from model import Model
-from scene import Scene
+from ref_model.texture import Texture
+from ref_model.model import Model
+from ref_model.scene import Scene
 
 class Renderer:
     def __init__(self, size):

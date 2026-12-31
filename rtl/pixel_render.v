@@ -36,7 +36,7 @@ module pixel_render #(
     wire signed [2 * W + 1 : 0] inv_d_full = (inv_d_a * w_a + inv_d_b * w_b + inv_d_c * w_c) >>> B;
     wire signed [W - 1 : 0] inv_d = inv_d_full[W - 1 : 0];
     wire signed [2 * W + 1 : 0] br_full = (br_a * w_a + br_b * w_b + br_c * w_c) / inv_d;
-    wire [BRI_WIDTH - 1 : 0] br = (br_full > (255 << B)) ? 255 : br_full[B +: BRI_WIDTH];
+    wire [BRI_WIDTH - 1 : 0] br = (br_full > (255 << B)) ? 255 : (br_full + (1 << (B - 1))) >> B;
 
     reg signed [W - 1 : 0] inv_d_reg;
     reg [2 * $clog2(SIZE) - 1 : 0] raddr_reg;

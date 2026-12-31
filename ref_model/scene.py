@@ -1,4 +1,4 @@
-from camera import Camera
+from ref_model.camera import Camera
 
 class Scene:
     def __init__(self, camera: Camera):

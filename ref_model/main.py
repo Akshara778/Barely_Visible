@@ -1,12 +1,12 @@
 import numpy as np
 import pygame
-from mesh import Mesh
-from texture import Texture
-from model import Model
-from scene import Scene
-from camera import Camera
-from light import Light
-from renderer import Renderer
+from ref_model.mesh import Mesh
+from ref_model.texture import Texture
+from ref_model.model import Model
+from ref_model.scene import Scene
+from ref_model.camera import Camera
+from ref_model.light import Light
+from ref_model.renderer import Renderer
 
 SIZE = 512
 FOV = 60

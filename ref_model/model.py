@@ -1,6 +1,6 @@
 import numpy as np
-from mesh import Mesh
-from texture import Texture
+from ref_model.mesh import Mesh
+from ref_model.texture import Texture
 
 class Model:
     def __init__(self, mesh: Mesh, texture: Texture, pos=(0, 0, 0), ori=(0, 0, 0), scale=1.0):
