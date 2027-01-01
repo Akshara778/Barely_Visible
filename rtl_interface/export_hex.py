@@ -32,6 +32,8 @@ camera = Camera(size=SIZE, fov=FOV, near=NEAR)
 camera.yaw = 1.57
 light = Light(direction=(-1, -1, -2), intensity=1.0)
 
+Image.open("textures/african_head_diffuse.tga").convert("RGB").save("textures/african_head_diffuse.png")
+
 write("verts.hex", [vec(v) for v in mesh.vertices])
 write("normals.hex", [vec(n) for n in mesh.normals])
 write("uvs.hex", [vec(uv.flatten()) for uv in mesh.uvs])
