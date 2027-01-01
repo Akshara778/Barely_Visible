@@ -179,13 +179,13 @@ pygame.display.set_caption("Software Rasterizer")
 clock = pygame.time.Clock()
 
 # Spherical coordinates for camera orbit
-yaw = 0.0       # left/right angle (radians)
-pitch = 0.4     # up/down angle (radians)
-dist = 500.0    # distance from target
+yaw = 0.0 # left/right angle
+pitch = 0.4 # up/down angle
+dist = 500.0 # distance from target
 
 running = True
 while running:
-    dt = clock.tick(60) / 1000.0  # seconds since last frame
+    dt = clock.tick(60) / 1000.0
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -193,7 +193,6 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_p:
             wireframe = not wireframe
 
-    # Smooth continuous camera controls
     keys = pygame.key.get_pressed()
     if keys[pygame.K_LEFT] or keys[pygame.K_a]:
         yaw -= 1.5 * dt
@@ -208,14 +207,10 @@ while running:
     if keys[pygame.K_e]:
         dist += 250 * dt
 
-    # Convert spherical coords (yaw, pitch, dist) -> eye (x, y, z)
-    # Reminder: +X right, +Y down, +Z into screen
     eye = np.array([dist * np.cos(pitch) * np.sin(yaw), -dist * np.sin(pitch), -dist * np.cos(pitch) * np.cos(yaw),], dtype=np.float32)
     V = view_matrix(eye, target)
     screen, d_vals, valid = to_screen(vertices, V)
 
-    # Render frame
-    
     if wireframe:
         window.fill((0, 0, 0))
         for v0, v1, v2 in triangles:
@@ -241,7 +236,6 @@ while running:
             uv_c = uvs[i][2] * inv_d_c
             render_triangle(frame, z_buf, screen[v0], screen[v1], screen[v2], color_a, color_b, color_c, inv_d_a, inv_d_b, inv_d_c, uv_a, uv_b, uv_c)
 
-        # Pygame expects (width, height, 3) RGB in column-major order (swap axes 0 and 1)
         rgb = frame.swapaxes(0, 1)
         pygame.surfarray.blit_array(window, rgb)
         

@@ -1,4 +1,5 @@
 import numpy as np
+from PIL import Image
 from ref_model.mesh import Mesh
 from ref_model.texture import Texture
 from ref_model.model import Model
@@ -6,7 +7,9 @@ from ref_model.camera import Camera
 from ref_model.light import Light
 
 SIZE, FOV, NEAR = 512, 60, 10
-OBJ_PATH = "meshes/teapot_600.obj"
+TEX_W, TEX_H = 512, 512
+OBJ_PATH = "meshes/african_head.obj"
+TEX_PATH = "textures/african_head_diffuse.tga"
 OUT_HEX = "hex/"
 OUT_VH = "rtl/mesh_params.vh"
 
@@ -24,12 +27,17 @@ def write(name, lines):
         f.write("\n".join(lines) + "\n")
 
 mesh = Mesh(OBJ_PATH, radius=200.0)
-model = Model(mesh, Texture(None, ka=0.2))
+model = Model(mesh, Texture(TEX_PATH, ka=0.2))
 camera = Camera(size=SIZE, fov=FOV, near=NEAR)
+camera.yaw = 1.57
 light = Light(direction=(-1, -1, -2), intensity=1.0)
 
 write("verts.hex", [vec(v) for v in mesh.vertices])
 write("normals.hex", [vec(n) for n in mesh.normals])
+write("uvs.hex", [vec(uv.flatten()) for uv in mesh.uvs])
+
+tex = Image.fromarray(model.texture.texture).resize((TEX_W, TEX_H))
+write("texture.hex", ["%02x%02x%02x" % tuple(p) for p in np.array(tex).reshape(-1, 3)])
 
 w = (len(mesh.vertices) - 1).bit_length()
 write("triangles.hex", [format((int(a) << 2*w) | (int(b) << w) | int(c), "x") for a, b, c in mesh.triangles])
@@ -49,3 +57,5 @@ write("params.hex",
 with open(OUT_VH, "w") as f:
     f.write(f"localparam NUM_VERTS = {len(mesh.vertices)};\n")
     f.write(f"localparam NUM_TRIANGLES = {len(mesh.triangles)};\n")
+    f.write(f"localparam TEX_W = {TEX_W};\n")
+    f.write(f"localparam TEX_H = {TEX_H};\n")

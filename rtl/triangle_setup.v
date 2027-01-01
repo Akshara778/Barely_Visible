@@ -12,6 +12,9 @@ module triangle_setup #(
     input signed [A + B - 1 : 0] br_a,
     input signed [A + B - 1 : 0] br_b,
     input signed [A + B - 1 : 0] br_c,
+    input [2 * (A + B) - 1 : 0] uv_a,
+    input [2 * (A + B) - 1 : 0] uv_b,
+    input [2 * (A + B) - 1 : 0] uv_c,
     output signed [A + B - 1 : 0] min_x,
     output signed [A + B - 1 : 0] max_x,
     output signed [A + B - 1 : 0] min_y,
@@ -35,6 +38,9 @@ module triangle_setup #(
     output signed [A + B - 1 : 0] br_a_out,
     output signed [A + B - 1 : 0] br_b_out,
     output signed [A + B - 1 : 0] br_c_out,
+    output [2 * (A + B) - 1 : 0] uv_a_out,
+    output [2 * (A + B) - 1 : 0] uv_b_out,
+    output [2 * (A + B) - 1 : 0] uv_c_out,
     output valid
 );
 
@@ -47,6 +53,9 @@ module triangle_setup #(
     assign br_a_out = br_a;
     assign br_b_out = br_c;
     assign br_c_out = br_b;
+    assign uv_a_out = uv_a;
+    assign uv_b_out = uv_c;
+    assign uv_c_out = uv_b;
 
     wire signed [W - 1 : 0] a_x = a[2 * W - 1 -: W], a_y = a[W - 1 : 0];
     wire signed [W - 1 : 0] b_x = b[2 * W - 1 -: W], b_y = b[W - 1 : 0];

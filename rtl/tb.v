@@ -11,7 +11,9 @@ module tb_top;
 
     renderer_top #(
         .NUM_VERTS(NUM_VERTS),
-        .NUM_TRIANGLES(NUM_TRIANGLES)
+        .NUM_TRIANGLES(NUM_TRIANGLES),
+        .TEX_W(TEX_W),
+        .TEX_H(TEX_H)
     ) u (
         .clk(clk),
         .rst(rst),
